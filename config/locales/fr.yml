@@ -1,0 +1,5 @@
+fr:
+  label_external_watchers: Observateurs externes
+  permission_view_external_watchers: Voir les observateurs externes
+  permission_manage_external_watchers: Gérer les observateurs externes
+  text_external_watcher_note_added: "%{author} a ajouté une note à la demande %{id}."

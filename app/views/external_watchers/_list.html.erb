@@ -1,0 +1,33 @@
+<% manage = User.current.allowed_to?(:manage_external_watchers, issue.project) %>
+<% watchers = ExternalWatcher.where(issue_id: issue.id).sorted.to_a %>
+<h3><%= l(:label_external_watchers) %> (<%= watchers.size %>)</h3>
+
+<% if watchers.any? %>
+  <ul class="watchers">
+    <% watchers.each do |watcher| %>
+      <li>
+        <%= mail_to watcher.email %>
+        <% if manage %>
+          <%= link_to sprite_icon('link-break', l(:button_remove)),
+                      issue_external_watcher_path(issue, watcher),
+                      remote: true, method: :delete,
+                      class: 'delete icon-only icon-link-break',
+                      title: l(:button_remove) %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<% if manage %>
+  <%= form_tag issue_external_watchers_path(issue), remote: true, id: 'external-watcher-form' do %>
+    <% if external_watcher&.errors.present? %>
+      <p class="flash error"><%= external_watcher.errors.full_messages.to_sentence %></p>
+    <% end %>
+    <%= email_field_tag 'external_watcher[email]',
+                        (external_watcher.email if external_watcher&.errors.present?),
+                        id: 'external_watcher_email', required: true, size: 20,
+                        placeholder: l(:field_mail), 'aria-label': l(:field_mail) %>
+    <%= submit_tag l(:button_add), name: nil %>
+  <% end %>
+<% end %>

@@ -1,0 +1,4 @@
+<p><%= l(:text_external_watcher_note_added, id: "##{@issue.id}", author: @journal.user) %></p>
+<h1><%= @issue_url ? link_to(@issue.subject, @issue_url) : @issue.subject %></h1>
+<hr />
+<%= textilizable(@journal, :notes, only_path: false) %>

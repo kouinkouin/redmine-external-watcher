@@ -1,0 +1,7 @@
+<%= l(:text_external_watcher_note_added, id: "##{@issue.id}", author: @journal.user) %>
+<%= @issue.subject %>
+<% if @issue_url -%>
+<%= @issue_url %>
+<% end -%>
+----------------------------------------
+<%= @journal.notes %>

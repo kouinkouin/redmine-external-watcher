@@ -1,0 +1,5 @@
+en:
+  label_external_watchers: External watchers
+  permission_view_external_watchers: View external watchers
+  permission_manage_external_watchers: Manage external watchers
+  text_external_watcher_note_added: "%{author} added a note to issue %{id}."

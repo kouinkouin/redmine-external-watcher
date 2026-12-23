@@ -20,7 +20,7 @@ et permissions*, section *Suivi des demandes* :
 - **Voir les observateurs externes** : voir la liste des adresses ;
 - **Gérer les observateurs externes** : voir, ajouter et retirer des adresses.
 
-La liste apparaît dans la barre latérale de la demande, au-dessus des
+La liste apparaît dans la barre latérale de la demande, sous les
 observateurs habituels.
 
 ## Comportement

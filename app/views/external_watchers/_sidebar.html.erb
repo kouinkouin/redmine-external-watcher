@@ -1,7 +1,7 @@
-<% if @issue&.persisted? &&
+<% if controller_name == 'issues' && action_name == 'show' && @issue &&
       (User.current.allowed_to?(:view_external_watchers, @issue.project) ||
        User.current.allowed_to?(:manage_external_watchers, @issue.project)) %>
-  <div id="external-watchers">
+  <div id="external-watchers" style="margin-block-start: 14px;">
     <%= render partial: 'external_watchers/list', locals: {issue: @issue, external_watcher: nil} %>
   </div>
 <% end %>

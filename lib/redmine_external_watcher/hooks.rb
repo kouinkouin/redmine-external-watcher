@@ -2,7 +2,8 @@
 
 module RedmineExternalWatcher
   class Hooks < Redmine::Hook::ViewListener
-    # Last hook of the issue sidebar, right above the core watchers list.
-    render_on :view_issues_sidebar_queries_bottom, partial: 'external_watchers/sidebar'
+    # Rendered at the end of the sidebar of every page, i.e. below the core
+    # watchers list on an issue page. The partial skips all other pages.
+    render_on :view_layouts_base_sidebar, partial: 'external_watchers/sidebar'
   end
 end

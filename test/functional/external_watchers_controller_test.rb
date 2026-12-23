@@ -83,6 +83,19 @@ class ExternalWatchersSidebarTest < Redmine::ControllerTest
     assert_select '#external-watchers a.delete'
   end
 
+  def test_displayed_below_the_core_watchers
+    Role.find(1).add_permission!(:manage_external_watchers)
+    get :show, params: {id: 1}
+    assert_select '#sidebar #watchers ~ #external-watchers', 1
+  end
+
+  def test_not_displayed_on_the_edit_page
+    Role.find(1).add_permission!(:manage_external_watchers)
+    get :edit, params: {id: 1}
+    assert_response :success
+    assert_select '#external-watchers', 0
+  end
+
   def test_issue_list_is_unaffected
     Role.find(1).add_permission!(:manage_external_watchers)
     get :index
